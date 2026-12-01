@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>StudyNest – free flashcards and quizzes from your notes</title>
+<meta name="description" content="StudyNest turns your revision notes (PDF, DOCX, TXT or pasted text) into flashcards and quizzes. Free, private and saved in your browser.">
+<meta property="og:title" content="StudyNest – flashcards and quizzes from your notes"><meta property="og:description" content="Upload your revision notes and study with flashcards and quizzes. Free and private."><meta property="og:type" content="website"><meta name="theme-color" content="#5967ee">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f5fc;--cd:#fff;--ink:#1e2440;--mu:#667094;--pr:#5967ee;--pl:#e9ecff;--ok:#16895d;--ob:#e0f5ec;--no:#cf3f58;--nb:#fde8ec;--ln:#e2e6f3;--sh:0 8px 26px rgba(45,55,110,.1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131728;--cd:#1c2139;--ink:#edf0ff;--mu:#a0a8cf;--pr:#8c98ff;--pl:#2a3158;--ok:#4fd29c;--ob:#133a2c;--no:#ff8095;--nb:#40202b;--ln:#2c3353;--sh:0 8px 26px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#131728;--cd:#1c2139;--ink:#edf0ff;--mu:#a0a8cf;--pr:#8c98ff;--pl:#2a3158;--ok:#4fd29c;--ob:#133a2c;--no:#ff8095;--nb:#40202b;--ln:#2c3353;--sh:0 8px 26px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:18px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.2em 0}h2{font-size:1.15rem;margin:0 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.logo{font-weight:800;font-size:1.25rem;cursor:pointer}
+.c{background:var(--cd);border-radius:22px;box-shadow:var(--sh);padding:22px;border:1px solid var(--ln)}
+.two{display:grid;gap:16px;margin-top:16px}@media(min-width:860px){.two{grid-template-columns:1.6fr 1fr}}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.b{border:0;border-radius:14px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--pl);color:var(--pr);transition:.15s}
+.b:hover{transform:translateY(-1px)}.b.p{background:var(--pr);color:var(--bg)}.b.s{padding:7px 12px;font-size:.9rem}.b:disabled{opacity:.5;cursor:default;transform:none}
+.dz{border:2px dashed var(--pr);border-radius:18px;padding:22px;text-align:center;background:var(--pl);transition:.15s}.dz.on{background:var(--cd);transform:scale(1.01)}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:150px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.row>.b{flex:0 0 auto}
+.bar{height:10px;background:var(--pl);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr);border-radius:9px;transition:width .3s}
+.fc{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:1.25rem;cursor:pointer;animation:pop .25s}
+@keyframes pop{from{transform:scale(.97);opacity:.5}}
+.src{font-size:.88rem;color:var(--mu);margin-top:14px;border-left:3px solid var(--pr);padding-left:10px;text-align:left;font-weight:400}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border-radius:14px;border:2px solid var(--ln);background:var(--cd);color:var(--ink);font:inherit;cursor:pointer}.opt.on{border-color:var(--pr);background:var(--pl)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pl);color:var(--pr);font-size:.8rem;font-weight:700}
+.msg{padding:12px 14px;border-radius:12px;margin:10px 0;font-size:.95rem}.err{background:var(--nb);color:var(--no)}.warn{background:var(--pl)}.ok{background:var(--ob)}.no{background:var(--nb)}.mu{color:var(--mu)}
+.back{background:var(--pl)}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln)}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:auto}.ring b{width:100px;height:100px;border-radius:50%;background:var(--cd);display:grid;place-items:center;font-size:1.7rem}
+</style></head><body><div id="app"></div>
+<noscript><p class="w">StudyNest needs JavaScript turned on to work.</p></noscript>
+<section class="w mu" style="font-size:.9rem"><h2>About StudyNest</h2><p>StudyNest is a free revision tool. Upload your notes as a PDF, Word (DOCX) or text file, or paste them in, and it turns them into flashcards and multiple-choice and short-answer quizzes, with the source sentence shown for every answer. Your files are read in your browser and your progress is saved on your own device, so nothing is uploaded to a server.</p></section>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SAMPLE='Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose. Chloroplasts are the organelles where photosynthesis takes place. Chlorophyll is the green pigment that absorbs light, mainly in the red and blue wavelengths. The light-dependent reactions occur in the thylakoid membranes and produce ATP and NADPH. The Calvin cycle takes place in the stroma and uses ATP and NADPH to build glucose from carbon dioxide. Stomata are tiny pores on leaves that let carbon dioxide in and oxygen out. Oxygen is released as a by-product when water molecules are split during the light-dependent reactions. Rubisco is the enzyme that fixes carbon dioxide during the Calvin cycle. Light intensity, carbon dioxide concentration and temperature are the main factors that limit the rate of photosynthesis. The overall equation is 6CO2 + 6H2O + light energy → C6H12O6 + 6O2. Stomata open and close using guard cells, which helps the plant control water loss.';
+const STOP=new Set('that this with from which their there these those when where while have been such also more most into than then other about because however would could should'.split(' '));
+let D={sets:[]},V='home',cur,qz,lv,cd={q:[],i:0,f:0},W={text:'',name:'',file:'',pct:0,busy:0,msg:'',warn:'',topic:'',n:10,del:''},fresh=1;
+try{const r=localStorage.getItem('studynest');if(r){D=JSON.parse(r);fresh=0}if(!D.sets)D.sets=[]}catch(e){D={sets:[]}}
+const save=()=>{try{localStorage.setItem('studynest',JSON.stringify(D))}catch(e){}};
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pc=s=>s.cards.length?Math.round(s.cards.filter(c=>c.s===1).length/s.cards.length*100):0;
+const nz=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const chk=(u,a)=>{u=nz(u);a=nz(a);if(!u)return false;if(u===a||(u.length>3&&a.includes(u))||u.includes(a))return true;const k=a.split(' ').filter(w=>w.length>3);return k.length>0&&k.filter(w=>u.includes(w)).length/k.length>=.6};
+const cut=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
+
+/* Extractive generator: every card is built from a sentence in the source text */
+function mk(t,n,topic){
+ const kw=topic.toLowerCase().split(/[\s,]+/).filter(w=>w.length>2);let S=[];
+ t.replace(/([^.!?:\n])\n(?=[a-z(])/g,'$1 ').split(/\n+/).forEach(l=>{l=l.replace(/^[\s•*\-\d.)]+/,'');(l.match(/(?:[^.!?]|[.!?](?=\S))+[.!?]*/g)||[]).forEach(s=>{s=s.trim();if(s.length>=30&&s.length<=320&&s.split(/\s+/).length>=5)S.push(s)})});
+ if(kw.length)S=S.filter(s=>kw.some(w=>s.toLowerCase().includes(w)));
+ const seen={},C=[];
+ S.forEach(s=>{let m,c;
+  if(m=s.match(/^([^:]{2,60}):\s+(.{8,})$/))c={q:'Define: '+m[1].trim(),a:m[2].replace(/\.$/,''),t:'d'};
+  else if(m=s.match(/^((?:\S+\s){0,4}\S+?)\s+(is|are|means|refers to)\s+((?:the|a|an|one of|used|made|what|how|when)\s.{8,}?)\.?$/i)){const v=m[2].toLowerCase(),tm=m[1].replace(/^(The|A|An) /,x=>x.toLowerCase());c={q:v==='means'?'What does '+tm+' mean?':v==='refers to'?'What does '+tm+' refer to?':'What '+v+' '+tm+'?',a:m[3][0].toUpperCase()+m[3].slice(1),t:'d'}}
+  else{let k=(s.slice(1).match(/\b[A-Z][A-Za-z0-9-]{2,}\b|\b\d+(?:[.,]\d+)*%?/)||[])[0];if(!k)k=(s.match(/\b[A-Za-z-]{6,}\b/g)||[]).filter(w=>!STOP.has(w.toLowerCase())).sort((a,b)=>b.length-a.length)[0];if(!k)return;c={q:'Fill in the blank: '+s.replace(k,'_____'),a:k,t:'c'}}
+  c.src=s;if(!seen[c.q]){seen[c.q]=1;C.push(c)}});
+ if(C.length<=n)return C;
+ const st=C.length/n;return Array.from({length:n},(_,i)=>C[Math.floor(i*st)]);
+}
+function sq(s,n,pool){
+ const idx=shuf(pool||s.cards.map((_,i)=>i)).slice(0,n);
+ const qs=idx.map((i,k)=>{const c=s.cards[i];let o=[];
+  if(k%3!==2){const f=t=>[...new Set(shuf(s.cards.filter((x,j)=>j!==i&&x.a!==c.a&&(!t||x.t===c.t))).map(x=>x.a))];o=f(1);if(o.length<3)o=f(0);o=o.slice(0,3)}
+  return o.length===3?{...c,i,y:'m',o:shuf([c.a,...o])}:{...c,i,y:'s'}});
+ qz={s,qs,i:0,a:[]};V='quiz';render();
+}
+function fin(){
+ const r=qz.qs.map((q,i)=>{const u=qz.a[i]||'';return{q,u,k:q.y==='m'?u===q.a:chk(u,q.a)}});
+ qz.r=r;qz.sc=r.filter(x=>x.k).length;qz.s.res.push({d:Date.now(),s:qz.sc,n:r.length});save();V='res';render();
+}
+function openSet(s){cur=s;cd={q:s.cards.map((c,i)=>i).filter(i=>s.cards[i].s!==1),i:0,f:0};V='set';render()}
+function gen(m){
+ const t=W.text.trim();W.msg=W.warn='';
+ if(t.length<60){W.msg='There isn’t enough text yet. Upload a file or paste a few sentences of your notes (at least 60 characters).';return render()}
+ const cards=mk(t,Math.max(3,Math.min(40,+W.n||10)),W.topic);
+ if(!cards.length){W.msg=W.topic.trim()?'Nothing in your text mentions “'+W.topic.trim()+'”. Try a different topic or leave it blank.':'I couldn’t find clear facts or definitions to turn into cards. Try editing the text into full sentences.';return render()}
+ const s={id:''+Date.now(),name:(W.name||'').trim()||'Untitled set',file:W.file||'Pasted text',topic:W.topic.trim(),text:t,cards,res:[],d:Date.now()};
+ D.sets.unshift(s);save();Object.assign(W,{file:'',text:'',name:'',topic:'',msg:'',warn:''});
+ m==='quiz'?sq(s,Math.min(cards.length,+W.n||10)):openSet(s);
+}
+function addSample(){D.sets.unshift({id:'s'+Date.now(),name:'Sample: Photosynthesis',file:'sample-notes.txt',topic:'',text:SAMPLE,cards:mk(SAMPLE,12,''),res:[],d:Date.now()});save();render()}
+function prog(p){W.pct=p;const b=$('#pb');if(b){b.style.width=p+'%';$('#pt').textContent=(p<40?'Uploading':'Reading')+'… '+Math.round(p)+'%'}}
+async function load(f){
+ const x=(f.name.split('.').pop()||'').toLowerCase();V='home';
+ if(!['pdf','docx','txt'].includes(x)){W.msg='“'+f.name+'” can’t be read'+(x==='doc'?' (old .doc files aren’t supported; save it as .docx first)':'')+'. Please use a PDF, DOCX or TXT file, or paste your text.';return render()}
+ Object.assign(W,{file:f.name,name:f.name.replace(/\.[^.]+$/,''),pct:3,busy:1,msg:'',warn:'',text:''});render();
+ try{
+  const buf=await new Promise((res,rej)=>{const r=new FileReader();r.onprogress=e=>e.lengthComputable&&prog(3+e.loaded/e.total*37);r.onload=()=>res(r.result);r.onerror=()=>rej(Error('The file couldn’t be read. Try uploading it again.'));x==='txt'?r.readAsText(f):r.readAsArrayBuffer(f)});
+  if(W.file!==f.name)return;
+  let t='';
+  if(x==='txt')t=buf;
+  else if(x==='docx'){if(!window.mammoth)throw Error('The DOCX reader didn’t load. Check your connection, or paste the text instead.');t=(await mammoth.extractRawText({arrayBuffer:buf})).value}
+  else{if(!window.pdfjsLib)throw Error('The PDF reader didn’t load. Check your connection, or paste the text instead.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const p=await pdfjsLib.getDocument({data:buf}).promise;for(let i=1;i<=p.numPages;i++){const c=await(await p.getPage(i)).getTextContent();t+=c.items.map(s=>s.str+(s.hasEOL?'\n':' ')).join('')+'\n';prog(40+i/p.numPages*60)}}
+  W.text=t.replace(/\r/g,'').replace(/[ \t]+/g,' ').trim();W.busy=0;W.pct=100;
+  const L=W.text.length,al=(W.text.match(/[a-z]/gi)||[]).length;
+  if(L<100)W.warn='Very little text was found'+(x==='pdf'?' (scanned PDFs are images, which can’t be read here)':'')+'. Please check it below, edit it, or paste your notes.';
+  else if(al/L<.6)W.warn='Some of this text looks garbled or full of symbols. Please check and tidy it below before generating.';
+ }catch(e){W.busy=0;W.msg=e.message||'Something went wrong reading that file.'}
+ render();
+}
+
+/* Views */
+const setCard=s=>`<div class="c"><div class="row" style="flex-wrap:nowrap"><b style="flex:1">${E(s.name)}</b><button class="b s" data-a="del" data-id="${s.id}">${W.del===s.id?'Sure?':'🗑️'}</button></div><div class="mu" style="font-size:.88rem">📎 ${E(s.file)}${s.topic?' · 🏷️ '+E(s.topic):''}<br>${s.cards.length} cards · ${s.res.length} quiz${s.res.length==1?'':'zes'}</div><div class="bar" style="margin:10px 0"><i style="width:${pc(s)}%"></i></div><div class="row"><button class="b s" data-a="open" data-id="${s.id}">📖 Study</button><button class="b s" data-a="qs" data-id="${s.id}">🎯 Quiz</button></div></div>`;
+function home(){
+ const n=D.sets.length,cds=D.sets.reduce((a,s)=>a+s.cards.length,0),got=D.sets.reduce((a,s)=>a+s.cards.filter(c=>c.s===1).length,0),rs=D.sets.flatMap(s=>s.res),avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.s/r.n,0)/rs.length*100)+'%':'–';
+ return `<h1>Ready to revise? 🌿</h1><p class="mu">Upload your notes, turn them into flashcards and quizzes, and watch your progress grow.</p>
+ <div class="two"><div class="c"><h2>⬆️ Add your study material</h2>
+ <div class="dz" id="dz"><div style="font-size:2rem">📄</div><b>Drag &amp; drop a PDF, DOCX or TXT file</b><div class="mu" style="margin:4px 0 10px">or</div><button class="b p" data-a="pick">Upload materials</button><input type="file" id="fi" hidden accept=".pdf,.docx,.txt"></div>
+ ${W.file?`<div class="msg warn row"><span>📎 <b>${E(W.file)}</b></span><button class="b s" data-a="pick">Replace</button><button class="b s" data-a="rm">Remove</button>${W.busy?`<div style="flex-basis:100%"><div class="bar"><i id="pb" style="width:${W.pct}%"></i></div><small class="mu" id="pt">Reading… ${Math.round(W.pct)}%</small></div>`:'<small class="mu" style="flex-basis:100%">✅ Text extracted</small>'}</div>`:''}
+ ${W.msg?`<div class="msg err">⚠️ ${E(W.msg)}</div>`:''}${W.warn?`<div class="msg warn">🔎 ${E(W.warn)}</div>`:''}
+ <h2 style="margin-top:16px">✏️ Your text <small class="mu">(fix anything that looks wrong)</small></h2>
+ <textarea data-k="text" placeholder="…or paste your notes here">${E(W.text)}</textarea>
+ <div class="row" style="margin-top:10px"><input data-k="name" placeholder="Name this set" value="${E(W.name)}"><input data-k="topic" placeholder="Focus on a topic (optional)" value="${E(W.topic)}"><input data-k="n" type="number" min="3" max="40" value="${W.n}" title="How many cards or questions" style="max-width:90px;flex:0 0 90px"></div>
+ <div class="row" style="margin-top:12px"><button class="b p" data-a="gen" data-m="study" ${W.busy?'disabled':''}>✨ Make flashcards</button><button class="b p" data-a="gen" data-m="quiz" ${W.busy?'disabled':''}>🎯 Start a quiz</button></div></div>
+ <div class="c"><h2>📈 Your progress</h2><div class="stat"><span>Study sets</span><b>${n}</b></div><div class="stat"><span>Cards mastered</span><b>${got} / ${cds}</b></div><div class="stat"><span>Quizzes taken</span><b>${rs.length}</b></div><div class="stat"><span>Average score</span><b>${avg}</b></div><p class="mu" style="font-size:.9rem">Everything is saved in this browser, so you can come back any time.</p></div></div>
+ <h2 style="margin-top:24px">🗂️ Recent study sets</h2>${n?`<div class="g">${D.sets.map(setCard).join('')}</div>`:'<div class="c mu">No study sets yet. Upload a file above, or <button class="b s" data-a="sample">try the sample set</button>.</div>'}`;
+}
+function setv(){
+ const s=cur,got=pc(s),q=cd.q,c=s.cards[q[cd.i]];
+ return `<div class="top"><button class="b s" data-a="home">← Dashboard</button><div class="row" style="flex:0 1 auto;flex-wrap:nowrap"><input data-k="n" type="number" min="3" max="40" value="${W.n}" title="Questions in quiz" style="width:80px;flex:0 0 80px"><button class="b p s" data-a="qs" data-id="${s.id}">🎯 Start a quiz</button></div></div>
+ <h1>${E(s.name)}</h1><p class="mu">📎 ${E(s.file)}${s.topic?' · 🏷️ '+E(s.topic):''} · ${s.cards.length} cards</p>
+ <div class="bar"><i style="width:${got}%"></i></div><p class="mu">${got}% mastered · ${q.length} left to review</p>
+ ${c?`<div class="c fc ${cd.f?'back':''}" data-a="flip">${cd.f?`<div><span class="tag">Answer</span><p><b>${E(c.a)}</b></p><div class="src">📎 From ${E(s.file)}: “${E(cut(c.src,220))}”</div></div>`:`<div><span class="tag">Card ${cd.i+1} of ${q.length}</span><p>${E(c.q)}</p><small class="mu">Tap the card to reveal the answer</small></div>`}</div>
+ <div class="row" style="margin-top:14px;justify-content:center"><button class="b" data-a="prev">‹ Prev</button>${cd.f?'<button class="b" style="color:var(--no)" data-a="mk" data-v="2">🔁 Review again</button><button class="b p" data-a="mk" data-v="1">✅ Got it</button>':'<button class="b p" data-a="flip">Reveal answer</button>'}<button class="b" data-a="next">Next ›</button></div>`:'<div class="c" style="text-align:center"><h2>🎉 You’ve mastered every card!</h2><button class="b p" data-a="again">Study all again</button></div>'}`;
+}
+function quiz(){
+ const q=qz.qs[qz.i],n=qz.qs.length,a=qz.a[qz.i]||'';
+ return `<div class="top"><button class="b s" data-a="home">✕ Exit</button><span class="tag">${E(qz.s.name)}</span></div>
+ <div class="c"><div class="bar"><i style="width:${qz.i/n*100}%"></i></div><p class="mu">Question ${qz.i+1} of ${n} · ${q.y==='m'?'Multiple choice':'Short answer'}</p><h2 style="font-size:1.3rem">${E(q.q)}</h2>
+ ${q.y==='m'?q.o.map((o,j)=>`<button class="opt ${a===o?'on':''}" data-a="pick2" data-j="${j}">${E(o)}</button>`).join(''):`<input data-k="ans" placeholder="Type your answer…" value="${E(a)}">`}
+ <div class="row" style="margin-top:14px;justify-content:space-between"><button class="b" data-a="qprev" ${qz.i?'':'disabled'}>‹ Back</button><button class="b p" data-a="qnext">${qz.i===n-1?'Submit quiz ✓':'Next ›'}</button></div></div>`;
+}
+function res(){
+ const n=qz.r.length,p=Math.round(qz.sc/n*100),miss=qz.r.filter(x=>!x.k).length;
+ return `<div class="top"><button class="b s" data-a="open" data-id="${qz.s.id}">← Back to set</button></div>
+ <div class="c" style="text-align:center"><div class="ring" style="background:conic-gradient(var(--pr) ${p}%,var(--pl) 0)"><b>${qz.sc}/${n}</b></div><h1>${p>=80?'Brilliant work! 🌟':p>=50?'Nice effort, keep going! 💪':'Good start, let’s review! 🌱'}</h1><p class="mu">${p}% correct</p><div class="row" style="justify-content:center">${miss?`<button class="b p" data-a="retry">🔁 Retry missed (${miss})</button>`:''}<button class="b" data-a="qs" data-id="${qz.s.id}">New quiz</button></div></div>
+ <h2 style="margin-top:22px">Your answers</h2>${qz.r.map((x,i)=>`<div class="msg ${x.k?'ok':'no'}"><b>${x.k?'✅':'❌'} ${i+1}. ${E(x.q.q)}</b><br>Your answer: ${E(x.u||'(no answer)')}<br>${x.k?'':`Correct answer: <b>${E(x.q.a)}</b>`}<div class="src">💡 From ${E(qz.s.file)}: “${E(cut(x.q.src,260))}”</div></div>`).join('')}`;
+}
+function render(){
+ $('#app').innerHTML=`<div class="w"><div class="top"><div class="logo" data-a="home">📚 StudyNest</div></div>${{home,set:setv,quiz,res}[V]()}</div>`;
+ if(lv!==V){scrollTo(0,0);lv=V}
+}
+
+/* Events */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;
+ const a=t.dataset.a,s=D.sets.find(x=>x.id===t.dataset.id);
+ if(a==='pick')return $('#fi').click();
+ if(a==='home')V='home';
+ else if(a==='rm')Object.assign(W,{file:'',text:'',name:'',msg:'',warn:'',busy:0});
+ else if(a==='gen')return gen(t.dataset.m);
+ else if(a==='sample')return addSample();
+ else if(a==='del'){if(W.del===s.id){D.sets=D.sets.filter(x=>x!==s);save();W.del=''}else W.del=s.id}
+ else if(a==='open')return openSet(s);
+ else if(a==='qs')return sq(s,Math.min(Math.max(3,+W.n||10),s.cards.length));
+ else if(a==='flip')cd.f=!cd.f;
+ else if(a==='prev'){cd.i=(cd.i-1+cd.q.length)%cd.q.length;cd.f=0}
+ else if(a==='next'){cd.i=(cd.i+1)%cd.q.length;cd.f=0}
+ else if(a==='mk'){cur.cards[cd.q[cd.i]].s=+t.dataset.v;if(t.dataset.v==='1')cd.q.splice(cd.i,1);else cd.q.push(cd.q.splice(cd.i,1)[0]);if(cd.i>=cd.q.length)cd.i=0;cd.f=0;save()}
+ else if(a==='again'){cur.cards.forEach(c=>c.s=0);save();return openSet(cur)}
+ else if(a==='pick2')qz.a[qz.i]=qz.qs[qz.i].o[+t.dataset.j];
+ else if(a==='qprev')qz.i--;
+ else if(a==='qnext'){if(qz.i<qz.qs.length-1)qz.i++;else return fin()}
+ else if(a==='retry')return sq(qz.s,qz.r.length,qz.r.filter(x=>!x.k).map(x=>x.q.i));
+ render();
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(k==='ans')qz.a[qz.i]=e.target.value;else W[k]=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k==='ans'){e.preventDefault();$('[data-a=qnext]').click()}});
+document.addEventListener('change',e=>{if(e.target.id==='fi'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';load(f)}});
+['dragover','dragleave','drop'].forEach(n=>document.addEventListener(n,e=>{e.preventDefault();const z=$('#dz');if(!z)return;const inz=e.target.closest&&e.target.closest('#dz');z.classList.toggle('on',e.type==='dragover'&&!!inz);if(e.type==='drop'&&inz&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])}));
+if(fresh&&!D.sets.length)addSample();else render();
+</script></body></html>
